@@ -1,0 +1,38 @@
+.title-1 {
+  color: var(--color-dark-gray-900);
+  font-weight: 600;
+  font-size: 1.75rem;
+  line-height: 2.5rem;
+}
+
+.title-2 {
+  color: var(--color-dark-gray-900);
+  font-weight: 600;
+  font-size: 1.375rem;
+  line-height: 2rem;
+}
+
+.title-4 {
+  color: var(--color-dark-gray-900);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.title-5 {
+  color: var(--color-dark-gray-900);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.body-1 {
+  color: var(--color-dark-gray-700);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.caption-1 {
+  color: var(--color-dark-gray-800);
+  font-size: 0.75rem;
+  line-height: 1rem;
+}

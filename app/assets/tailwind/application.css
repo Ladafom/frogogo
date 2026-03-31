@@ -1,0 +1,17 @@
+@theme {
+  --color-primary-500: #4AD9BD;
+  --color-secondary-500: #0F7BBE;
+
+  --color-dark-gray-900: #1E1E3C;
+  --color-dark-gray-800: #515767;
+  --color-dark-gray-700: #8A93A3;
+
+  --color-light-gray-500: #C6CDD7;
+  --color-light-gray-400: #ECEFF4;
+}
+
+@import "tailwindcss";
+
+body {
+  font-family: 'Open Sans', ui-sans-serif, system-ui;
+}

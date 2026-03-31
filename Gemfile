@@ -66,3 +66,7 @@ group :test do
 end
 
 gem "faker"
+
+gem "tailwindcss-rails"
+
+gem "inline_svg"
