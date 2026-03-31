@@ -1,9 +1,35 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+require 'faker'
+require 'open-uri'
+
+Faker::Config.locale = 'ru'
+
+Product.destroy_all
+Cart.destroy_all
+CartProduct.destroy_all
+
+cart = Cart.create!
+
+5.times do
+  product = Product.create!(
+    name: Faker::Commerce.product_name,
+    price: Faker::Commerce.price(range: 500.0..5000.0),
+  )
+
+  file = URI.open(Faker::LoremFlickr.image(size: "300x300", search_terms: [ 'product' ]))
+  product.image.attach(
+    io: file,
+    filename: "#{product.name.parameterize}.jpg",
+    content_type: 'image/jpeg'
+  )
+  puts product.id.inspect
+
+  CartProduct.create!(
+    cart_id: cart.id,
+    product_id: product.id,
+    quantity: rand(1..5)
+  )
+
+  puts "Product created: #{product.name}"
+end
+
+puts "Seeds done"
