@@ -36,3 +36,10 @@
   font-size: 0.75rem;
   line-height: 1rem;
 }
+
+.text-1 {
+  color: var(--color-dark-gray-900);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.5rem;
+}

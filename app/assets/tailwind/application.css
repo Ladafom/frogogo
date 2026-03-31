@@ -7,7 +7,7 @@
   --color-dark-gray-700: #8A93A3;
 
   --color-light-gray-500: #C6CDD7;
-  --color-light-gray-400: #ECEFF4;
+  --color-light-gray-300: #ECEFF4;
 }
 
 @import "tailwindcss";
