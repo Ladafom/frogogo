@@ -2,6 +2,7 @@ class CartController < ApplicationController
   before_action :set_cart
 
   def show
+    @cart_products = @cart.cart_products.includes(:product)
   end
 
   private

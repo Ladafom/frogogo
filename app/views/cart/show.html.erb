@@ -1,3 +1,7 @@
 <h1>
   Корзина
 </h1>
+
+<% @cart_products.each do |cart_product| %>
+  <%= render 'cart_item', cart_product: cart_product %>
+<% end %>
