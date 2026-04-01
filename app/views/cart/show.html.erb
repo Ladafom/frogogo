@@ -3,12 +3,8 @@
     Корзина
   </h1>
 
-  <div class='flex flex-col gap-3'>
-    <% @cart_products.each do |cart_product| %>
-      <%= render 'cart_item', cart_product: cart_product %>
-      <hr class='text-light-gray-300'>
-    <% end %>
-  </div>
-
-  <%= render 'cart_summary', cart: @cart %>
+  <% if @cart.cart_products.any? %>
+    <%= render @cart.cart_products, class: 'flex flex-col gap-3' %>
+    <%= render 'summary', cart: @cart %>
+  <% end %>
 </div>
