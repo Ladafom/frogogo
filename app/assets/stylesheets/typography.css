@@ -26,9 +26,10 @@
 }
 
 .body-1 {
-  color: var(--color-dark-gray-700);
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  color: var(--color-dark-gray-900);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.5rem;
 }
 
 .caption-1 {
