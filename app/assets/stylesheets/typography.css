@@ -32,6 +32,13 @@
   line-height: 1.5rem;
 }
 
+.body-2 {
+  color: var(--color-dark-gray-700);
+  font-weight: 400;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
 .caption-1 {
   color: var(--color-dark-gray-800);
   font-size: 0.75rem;

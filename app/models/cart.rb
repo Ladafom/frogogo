@@ -10,4 +10,8 @@ class Cart < ApplicationRecord
       cart_product.quantity * cart_product.product.price
     end
   end
+
+  def empty!
+    cart_products.destroy_all
+  end
 end

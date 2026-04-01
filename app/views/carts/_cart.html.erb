@@ -1,0 +1,13 @@
+<% if cart&.cart_products&.present? %>
+
+  <div class='flex flex-col gap-3'>
+    <div class='flex flex-col gap-3'>
+      <%= render cart.cart_products %>
+    </div>
+    <%= render 'carts/summary', cart: cart %>
+    <%= render 'carts/clear_cart_action' %>
+  </div>
+
+<% else %>
+  <%= render 'carts/empty' %>
+<% end %>
