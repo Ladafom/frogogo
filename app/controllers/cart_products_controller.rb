@@ -8,7 +8,7 @@ class CartProductsController < ApplicationController
       format.turbo_stream do
         render turbo_stream: [
           turbo_stream.remove(@cart_product),
-          turbo_stream.replace("cart_summary", partial: "cart/summary", locals: { cart: @cart })
+          turbo_stream.replace("cart_summary", partial: "carts/summary", locals: { cart: @cart })
         ]
       end
       format.html { redirect_to cart_path }

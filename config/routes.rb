@@ -19,5 +19,5 @@ Rails.application.routes.draw do
       end
     end
   end
-  root "cart#show"
+  root "carts#show"
 end
