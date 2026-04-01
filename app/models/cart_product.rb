@@ -3,6 +3,7 @@ class CartProduct < ApplicationRecord
   belongs_to :product
 
   MIN_CARD_PRODUCT_QUANTITY = 1.freeze
+  MAX_CARD_PRODUCT_QUANTITY = 10.freeze
 
   validates :quantity,
     numericality: {

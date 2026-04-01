@@ -8,7 +8,9 @@
     <div class='flex gap-4 items-center'>
       <%= image_tag url_for(cart_product.product.image), class:'size-25 object-cover'%>
       <h3 class='w-71 title-5 line-clamp-2'><%= cart_product.product.name %></h3>
-      <p class='title-4'><%= cart_product.quantity %></p>
+      <div class='pl-10'>
+        <%= render 'cart_products/manage_quantity', cart_product: cart_product %>
+      </div>
     </div>
 
     <p class='title-4'>

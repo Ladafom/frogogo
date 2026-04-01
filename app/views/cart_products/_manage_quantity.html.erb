@@ -1,0 +1,26 @@
+<div 
+  id="cart_product_<%= cart_product.id %>_quantity" 
+  class='flex items-center'
+>
+  <%= button_to decrease_quantity_cart_cart_product_path(cart_product), 
+    method: :patch, 
+    form: {class: 'flex'},
+    class: 'size-8 rounded-l-md button-secondary',
+    disabled: cart_product.quantity <= CartProduct::MIN_CARD_PRODUCT_QUANTITY do 
+  %>
+    <%= inline_svg_tag 'icons/minus.svg', class:'size-6 text-dark-gray-900' %>
+  <% end%>
+
+  <p class='title-4 size-8 flex align-center justify-center items-center bg-light-gray-100'>
+    <%= cart_product.quantity %>
+  </p>
+
+  <%= button_to increase_quantity_cart_cart_product_path(cart_product), 
+    method: :patch, 
+    form: {class: 'flex'},
+    class: 'size-8 rounded-r-md button-secondary',
+    disabled: cart_product.quantity >= CartProduct::MAX_CARD_PRODUCT_QUANTITY do 
+  %>
+    <%= inline_svg_tag 'icons/plus.svg', class:'size-6 text-dark-gray-900' %>
+  <% end%>
+</div>
