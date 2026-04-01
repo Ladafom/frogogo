@@ -10,4 +10,22 @@ class CartProduct < ApplicationRecord
       only_integer: true,
       greater_than_or_equal_to: MIN_CARD_PRODUCT_QUANTITY
     }
+
+  def increase_quantity!
+    with_lock do
+      unless quantity >= MAX_CARD_PRODUCT_QUANTITY
+        self.quantity += 1
+        save!
+      end
+    end
+  end
+
+  def decrease_quantity!
+    with_lock do
+      unless quantity <= MIN_CARD_PRODUCT_QUANTITY
+        self.quantity -= 1
+        save!
+      end
+    end
+  end
 end

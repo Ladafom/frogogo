@@ -16,24 +16,12 @@ class CartProductsController < ApplicationController
   end
 
   def increase_quantity
-    @cart_product.with_lock do
-      unless @cart_product.quantity >= CartProduct::MAX_CARD_PRODUCT_QUANTITY
-        @cart_product.quantity += 1
-        @cart_product.save!
-      end
-    end
-
+    @cart_product.increase_quantity!
     respond_quantity_update
   end
 
   def decrease_quantity
-    @cart_product.with_lock do
-      unless @cart_product.quantity <= CartProduct::MIN_CARD_PRODUCT_QUANTITY
-        @cart_product.quantity -= 1
-        @cart_product.save!
-      end
-    end
-
+    @cart_product.decrease_quantity!
     respond_quantity_update
   end
 
