@@ -4,7 +4,9 @@
   </h1>
 
   <% if @cart.cart_products.any? %>
-    <%= render @cart.cart_products, class: 'flex flex-col gap-3' %>
+    <div class='flex flex-col gap-3'>
+      <%= render @cart.cart_products %>
+    </div>
     <%= render 'summary', cart: @cart %>
   <% else%>
     <%= render 'empty' %>

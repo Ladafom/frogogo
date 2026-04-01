@@ -3,13 +3,7 @@
   class='flex flex-col gap-3'
 >
   <div class='flex justify-between gap-2 items-center relative'>
-    <%= button_to cart_cart_product_path(cart_product), 
-      method: :delete, 
-      class: 'cursor-pointer',
-      form: { class: 'absolute top-0 right-0' } do 
-    %>
-      <%= inline_svg_tag 'icons/trash.svg', class:'size-5 text-light-gray-500' %>
-    <% end%>
+    <%= render 'cart_products/delete', cart_product: cart_product %>
 
     <div class='flex gap-4 items-center'>
       <%= image_tag url_for(cart_product.product.image), class:'size-25 object-cover'%>

@@ -1,0 +1,7 @@
+<%= button_to cart_cart_product_path(cart_product), 
+  method: :delete, 
+  class: 'cursor-pointer',
+  form: { class: 'absolute top-0 right-0' } do 
+%>
+  <%= inline_svg_tag 'icons/trash.svg', class:'size-5 text-light-gray-500' %>
+<% end%>
