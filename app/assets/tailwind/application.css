@@ -9,6 +9,8 @@
   --color-light-gray-500: #C6CDD7;
   --color-light-gray-300: #ECEFF4;
   --color-light-gray-100: #F8F8F9;
+
+  --color-white: #FFF
 }
 
 @import "tailwindcss";

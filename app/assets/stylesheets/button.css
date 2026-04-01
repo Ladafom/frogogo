@@ -1,3 +1,15 @@
+.button-primary {
+  background-color: var(--color-primary-500);
+  border-radius: 0.5rem;
+  padding: 0.625rem 1rem;
+  cursor: pointer;
+}
+
+.button-primary:disabled {
+  opacity: 40%;
+  cursor: not-allowed;
+}
+
 .button-secondary {
   background-color: var(--color-light-gray-100);
   padding: 0.25rem;
@@ -10,4 +22,5 @@
 
 .button-secondary:disabled {
   opacity: 40%;
+  cursor: not-allowed;
 }

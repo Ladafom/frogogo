@@ -1,18 +1,19 @@
 <div 
   id='cart_summary'
-  class='border border-light-gray-300 rounded-lg p-4 flex flex-col gap-1'
+  class='border border-light-gray-300 rounded-lg p-4 flex flex-col gap-3'
 >
 
   <div class='flex items-center justify-between'>
     <p class='caption-1'>
-      <%= cart.get_total_items%>
-      товара на сумму
+      <%= ru_pluralize(cart.get_total_items, 'товар', 'товара', 'товаров') %> на сумму 
     </p>
     <p class='title-4'>
       <%= money_format cart.get_total_price %>
       <span class='text-1'>₽</span>
     </p>
   </div>
+
+  <hr class='text-light-gray-300'>
 
   <div class='flex items-center justify-between'>
     <p class='body-1'>
