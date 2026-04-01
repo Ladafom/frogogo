@@ -1,25 +1,19 @@
 <div 
   id="<%= dom_id(cart_product) %>" 
-  class='flex flex-col gap-3'
 >
-  <div class='flex justify-between gap-2 items-center relative'>
+  <div class='flex justify-between items-center relative'>
     <%= render 'cart_products/delete', cart_product: cart_product %>
 
-    <div class='flex gap-4 items-center'>
-      <%= image_tag url_for(cart_product.product.image), class:'size-25 object-cover'%>
-      <h3 class='w-71 title-5 line-clamp-2'><%= cart_product.product.name %></h3>
-      <div class='pl-10'>
-        <%= render 'cart_products/manage_quantity', cart_product: cart_product %>
+    <div class='flex justify-between items-center'>
+      <div class='flex gap-4 items-center'>
+        <%= image_tag url_for(cart_product.product.image), class:'size-25 object-cover'%>
+        <h3 class='w-71 title-5 line-clamp-2'><%= cart_product.product.name %></h3>
       </div>
     </div>
-
-    <p class='title-4'>
-      <%= money_format cart_product.product.price %>
-      <span class='text-1'>
-        ₽
-      </span>
-    </p>
+    <div class='pl-10 flex-1'>
+      <%= render 'cart_products/manage_quantity', cart_product: cart_product %>
+    </div>
   </div>
 
-  <hr class='text-light-gray-300'>
+  <hr class='text-light-gray-300 mt-3'>
 </div>

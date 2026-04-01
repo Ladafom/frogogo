@@ -39,11 +39,14 @@ class CartProductsController < ApplicationController
   def respond_quantity_update
     respond_to do |format|
       format.turbo_stream do
-        render turbo_stream: turbo_stream.replace(
-          "cart_product_#{@cart_product.id}_quantity",
-          partial: "manage_quantity",
-          locals: { cart_product: @cart_product }
-        )
+        render turbo_stream: [
+          turbo_stream.replace(
+            "cart_product_#{@cart_product.id}_quantity",
+            partial: "manage_quantity",
+            locals: { cart_product: @cart_product }
+          ),
+          turbo_stream.replace("cart_summary", partial: "carts/summary", locals: { cart: @cart })
+        ]
       end
       format.html { redirect_to cart_path }
     end

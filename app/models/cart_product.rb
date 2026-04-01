@@ -11,6 +11,10 @@ class CartProduct < ApplicationRecord
       greater_than_or_equal_to: MIN_CARD_PRODUCT_QUANTITY
     }
 
+  def price_with_quantity
+    product.price * quantity
+  end
+
   def increase_quantity!
     with_lock do
       unless quantity >= MAX_CARD_PRODUCT_QUANTITY
