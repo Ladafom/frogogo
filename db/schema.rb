@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_31_125731) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_02_134021) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
@@ -51,6 +51,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_31_125731) do
 
   create_table "carts", force: :cascade do |t|
     t.datetime "created_at", null: false
+    t.decimal "discount", precision: 3, scale: 2, default: "0.0"
     t.datetime "updated_at", null: false
   end
 
