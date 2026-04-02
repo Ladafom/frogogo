@@ -4,6 +4,10 @@
 # model remove the "{}" from the fixture names and add the columns immediately
 # below each fixture, per the syntax in the comments below
 #
-cart_one: {}
+cart_one: 
+  discount: 0.6
 
 cart_two: {}
+
+cart_three:
+  discount: 0.2

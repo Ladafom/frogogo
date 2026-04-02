@@ -28,3 +28,8 @@ cart_product_min:
   cart: cart_two
   product: product_two
   quantity: 1
+
+cart_product_discount: 
+  cart: cart_three
+  product: product_one
+  quantity: 2
