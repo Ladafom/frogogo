@@ -4,7 +4,13 @@
 
     <div class='flex justify-between items-center'>
       <div class='flex gap-4 items-center'>
-        <%= image_tag url_for(cart_product.product.image), class:'size-25 object-cover'%>
+
+        <% if cart_product.product.image.persisted? %>
+          <%= image_tag url_for(cart_product.product.image), class: 'size-25 object-cover' %>
+        <% else %>
+          <div class='size-25 bg-light-gray-300'></div>
+        <% end %>
+
         <h3 class='w-71 min-w-0 title-5 line-clamp-2'><%= cart_product.product.name %></h3>
       </div>
     </div>
