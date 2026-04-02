@@ -8,7 +8,8 @@ class CartProduct < ApplicationRecord
   validates :quantity,
     numericality: {
       only_integer: true,
-      greater_than_or_equal_to: MIN_CARD_PRODUCT_QUANTITY
+      greater_than_or_equal_to: MIN_CARD_PRODUCT_QUANTITY,
+      less_than_or_equal_to: MAX_CARD_PRODUCT_QUANTITY
     }
 
   def price_with_quantity
