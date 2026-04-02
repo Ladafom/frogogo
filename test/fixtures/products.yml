@@ -4,8 +4,14 @@
 # model remove the "{}" from the fixture names and add the columns immediately
 # below each fixture, per the syntax in the comments below
 #
-one: {}
-# column: value
-#
-two: {}
-# column: value
+product_one:
+  name: "Беспроводная колонка Goodyear Bluetooth Speaker"
+  price: 1600
+
+product_two:
+  name: "Женский домашний костюм Sweet Dreams"
+  price: 800
+
+product_three:
+  name: "Плащ-дождевик SwissOak"
+  price: 1999
