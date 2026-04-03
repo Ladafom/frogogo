@@ -1,24 +1,28 @@
-# README
+# Запуск проекта
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+```
+rails db:create
+```
 
-Things you may want to cover:
+```
+rails db:migrate
+```
 
-* Ruby version
+```
+rails db:seed
+```
+### Примечание:
+loremflickr.com иногда выдает 500, поэтому seed может не сработать.
+Чтобы seed прошел, нужно в seeds.rb закомментировать строки с 18 по 23:
+```
+  # file = URI.open(Faker::LoremFlickr.image(size: "300x300", search_terms: [ 'product' ]))
+  # product.image.attach(
+  #   io: file,
+  #   filename: "#{product.name.parameterize}.jpg",
+  #   content_type: 'image/jpeg'
+  # )
+``` 
 
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+```
+rails s
+```
