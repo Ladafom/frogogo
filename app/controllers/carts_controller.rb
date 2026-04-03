@@ -7,19 +7,12 @@ class CartsController < ApplicationController
   def update
     if @cart.update(cart_params)
       respond_to do |format|
-        format.turbo_stream do
-          render turbo_stream:
-            turbo_stream.replace("cart_summary", partial: "carts/summary", locals: { cart: @cart })
-        end
-        format.html { redirect_to cart_path }
+        format.turbo_stream
+        format.html { render :show }
       end
     else
       respond_to do |format|
-        format.turbo_stream do
-          render turbo_stream:
-            turbo_stream.replace("cart_summary", partial: "carts/summary", locals: { cart: @cart }),
-            status: :unprocessable_entity
-        end
+        format.turbo_stream { render status: :unprocessable_entity }
         format.html { render :show, status: :unprocessable_entity }
       end
     end
@@ -29,14 +22,7 @@ class CartsController < ApplicationController
     @cart.empty!
 
     respond_to do |format|
-      format.turbo_stream do
-        render turbo_stream:
-          turbo_stream.update(
-            "cart_main",
-            partial: "carts/cart",
-            locals: { cart: @cart }
-          )
-      end
+      format.turbo_stream
       format.html { redirect_to cart_path }
     end
   end

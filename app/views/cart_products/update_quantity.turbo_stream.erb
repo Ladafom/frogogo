@@ -1,0 +1,7 @@
+<%= turbo_stream.replace "cart_product_#{@cart_product.id}_quantity" do %>
+  <%= render partial: "manage_quantity", locals: { cart_product: @cart_product } %>
+<% end %>
+
+<%= turbo_stream.replace "cart_summary" do %>
+  <%= render partial: "carts/summary", locals: { cart: @cart } %>
+<% end %>

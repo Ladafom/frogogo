@@ -3,28 +3,26 @@ class CartProductsController < ApplicationController
 
   def destroy
     @cart_product.destroy
-
     respond_to do |format|
-      format.turbo_stream do
-        render turbo_stream:
-          turbo_stream.update(
-            "cart_main",
-            partial: "carts/cart",
-            locals: { cart: @cart }
-          )
-      end
       format.html { redirect_to cart_path }
+      format.turbo_stream
     end
   end
 
   def increase_quantity
     @cart_product.increase_quantity!
-    respond_quantity_update
+    respond_to do |format|
+      format.html { redirect_to cart_path }
+      format.turbo_stream { render :update_quantity }
+    end
   end
 
   def decrease_quantity
     @cart_product.decrease_quantity!
-    respond_quantity_update
+    respond_to do |format|
+      format.html { redirect_to cart_path }
+      format.turbo_stream { render :update_quantity }
+    end
   end
 
   private
@@ -37,21 +35,5 @@ class CartProductsController < ApplicationController
   def set_cart_product
     set_cart
     @cart_product = @cart.cart_products.find(params[:id])
-  end
-
-  def respond_quantity_update
-    respond_to do |format|
-      format.turbo_stream do
-        render turbo_stream: [
-          turbo_stream.replace(
-            "cart_product_#{@cart_product.id}_quantity",
-            partial: "manage_quantity",
-            locals: { cart_product: @cart_product }
-          ),
-          turbo_stream.replace("cart_summary", partial: "carts/summary", locals: { cart: @cart })
-        ]
-      end
-      format.html { redirect_to cart_path }
-    end
   end
 end
