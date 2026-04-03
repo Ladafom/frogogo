@@ -30,7 +30,7 @@ class CartsController < ApplicationController
   private
 
   def set_cart
-    @cart = Cart.includes(:products).first
+    @cart = Cart.includes(products: { image_attachment: :blob }).first
   end
 
   def cart_params
