@@ -44,7 +44,7 @@ class CartsController < ApplicationController
   private
 
   def set_cart
-    @cart = Cart.first
+    @cart = Cart.includes(:products).first
   end
 
   def cart_params

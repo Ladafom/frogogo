@@ -30,6 +30,7 @@ class CartProductsController < ApplicationController
   private
 
   def set_cart
+    # из ТЗ считаем, что корзина может быть только одна
     @cart = Cart.first
   end
 

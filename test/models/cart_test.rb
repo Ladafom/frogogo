@@ -27,13 +27,13 @@ class CartTest < ActiveSupport::TestCase
 
   test "calculates total items correctly" do
     cart = carts(:cart_one)
-    assert_equal 6, cart.get_total_items
+    assert_equal 6, cart.total_products_quantity
   end
 
   test "calculates total price correctly" do
     cart = carts(:cart_one)
     expected_total = (3 * products(:product_one).price) + products(:product_two).price + (2 *  products(:product_three).price)
-    assert_equal expected_total, cart.get_total_price
+    assert_equal expected_total, cart.total_price
   end
 
   test "clear cart correctly" do
@@ -45,20 +45,20 @@ class CartTest < ActiveSupport::TestCase
   test "calculates total price with no discount correctly" do
     cart = carts(:cart_two)
     total = (10 * products(:product_one).price) + products(:product_two).price
-    assert_equal total, cart.get_total_price_with_discount
+    assert_equal total, cart.total_price_with_discount
   end
 
   test "calculates total price with max discount correctly" do
     cart = carts(:cart_one)
     total = (3 * products(:product_one).price) + products(:product_two).price + (2 *  products(:product_three).price)
     expected_total_with_discount = total - Cart::MAX_DISCOUNT_IN_RUB
-    assert_equal expected_total_with_discount, cart.get_total_price_with_discount
+    assert_equal expected_total_with_discount, cart.total_price_with_discount
   end
 
   test "calculates total price with coef discount correctly" do
     cart = carts(:cart_three)
     total = (2 * products(:product_one).price)
     expected_total_with_discount = total - total * cart.discount
-    assert_equal expected_total_with_discount, cart.get_total_price_with_discount
+    assert_equal expected_total_with_discount, cart.total_price_with_discount
   end
 end

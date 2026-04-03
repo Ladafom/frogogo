@@ -5,10 +5,10 @@
 
   <div class='flex items-center justify-between'>
     <p class='caption-1'>
-      <%= ru_pluralize(cart.get_total_items, 'товар', 'товара', 'товаров') %> на сумму 
+      <%= ru_pluralize(cart.total_products_quantity, 'товар', 'товара', 'товаров') %> на сумму 
     </p>
     <p class='title-4'>
-      <%= money_format cart.get_total_price %>
+      <%= money_format cart.total_price %>
       <span class='text-1'>₽</span>
     </p>
   </div>
@@ -22,7 +22,7 @@
       Сумма заказа
     </p>
     <p class='title-2'>
-      <%= money_format cart.get_total_price_with_discount %> ₽
+      <%= money_format cart.total_price_with_discount %> ₽
     </p>
   </div>
 </div>

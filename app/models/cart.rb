@@ -1,5 +1,6 @@
 class Cart < ApplicationRecord
   has_many :cart_products, dependent: :destroy
+  has_many :products, through: :cart_products
 
   MAX_DISCOUNT_IN_RUB = 1000.freeze
   MAX_DISCOUNT_COEF = 0.6.freeze
@@ -12,11 +13,11 @@ class Cart < ApplicationRecord
     },
     allow_nil: true
 
-  def get_total_items
+  def total_products_quantity
     cart_products.sum(:quantity)
   end
 
-  def get_total_price
+  def total_price
     cart_products.includes(:product).sum do |cart_product|
       cart_product.quantity * cart_product.product.price
     end
@@ -24,14 +25,14 @@ class Cart < ApplicationRecord
 
   def get_discount_in_rub
     discount_value = discount || 0
-    total = get_total_price
+    total = total_price
     discount_in_rub = total * discount_value
     [ discount_in_rub.to_i, MAX_DISCOUNT_IN_RUB ].min
   end
 
-  def get_total_price_with_discount
+  def total_price_with_discount
     discount_value = get_discount_in_rub
-    total = get_total_price
+    total = total_price
     total_with_discount = total - discount_value
     total_with_discount
   end
