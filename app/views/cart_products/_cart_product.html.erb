@@ -1,19 +1,17 @@
 <div id="<%= dom_id(cart_product) %>" >
-  <div class='flex justify-between items-center relative gap-10 flex-wrap'>
+  <div class='flex items-center gap-10 flex-wrap relative'>
     <%= render 'cart_products/delete', cart_product: cart_product %>
 
-    <div class='flex justify-between items-center'>
-      <div class='flex gap-4 items-center'>
+    <div class='flex gap-4 items-center w-100'>
+      <% if cart_product.product.image.persisted? %>
+        <%= image_tag url_for(cart_product.product.image), class: 'size-25 object-cover shrink-0' %>
+      <% else %>
+        <div class='size-25 bg-light-gray-300 shrink-0'></div>
+      <% end %>
 
-        <% if cart_product.product.image.persisted? %>
-          <%= image_tag url_for(cart_product.product.image), class: 'size-25 object-cover' %>
-        <% else %>
-          <div class='size-25 bg-light-gray-300'></div>
-        <% end %>
-
-        <h3 class='w-71 min-w-0 title-5 line-clamp-2'><%= cart_product.product.name %></h3>
-      </div>
+      <h3 class='title-5 line-clamp-2'><%= cart_product.product.name %></h3>
     </div>
+
     <div class='flex-1'>
       <%= render 'cart_products/manage_quantity', cart_product: cart_product %>
     </div>
