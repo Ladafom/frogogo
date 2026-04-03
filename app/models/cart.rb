@@ -26,7 +26,7 @@ class Cart < ApplicationRecord
     discount_value = discount || 0
     total = get_total_price
     discount_in_rub = total * discount_value
-    [ discount_in_rub, MAX_DISCOUNT_IN_RUB ].min
+    [ discount_in_rub.to_i, MAX_DISCOUNT_IN_RUB ].min
   end
 
   def get_total_price_with_discount

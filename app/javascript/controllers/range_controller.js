@@ -14,12 +14,10 @@ export default class extends Controller {
   changeValue() {
     const discount_coef = parseFloat(this.rangeTarget.value)
 
-    let rub = this.totalValue * discount_coef
+    let rub = Math.floor(this.totalValue * discount_coef)
     if (rub > this.maxDiscountValue) rub = this.maxDiscountValue
     
-    const value = Intl.NumberFormat("ru-RU")
-    .format(rub)
-    .replace(",", ".")
+    const value = Intl.NumberFormat("ru-RU").format(rub)
     this.rangeValueTarget.textContent = `${value} ₽`
   }
 }
