@@ -3,9 +3,9 @@ require 'open-uri'
 
 Faker::Config.locale = 'ru'
 
+CartProduct.destroy_all
 Product.destroy_all
 Cart.destroy_all
-CartProduct.destroy_all
 
 cart = Cart.create!
 
