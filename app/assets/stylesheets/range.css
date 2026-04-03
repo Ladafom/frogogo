@@ -1,0 +1,52 @@
+.range {
+  width: 100%;
+  overflow: hidden;
+}
+
+.range-input {
+  appearance: none;
+  width: 100%;
+  height: 2.5rem;
+}
+
+.range-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 2.375rem;
+  height: 2.375rem;
+  border-radius: 50%;
+  background: var(--color-primary-500);
+  margin-top: -1.063rem;
+  border-image-outset: 0 100vw;
+  border-image-repeat: stretch;
+  border-image-slice: 0 1;
+  border-image-source: linear-gradient(90deg, var(--color-primary-500) 50%, var(--color-light-gray-500) 0);
+  border-image-width: calc(50% - 2px) 100vw;
+  cursor: grab;
+}
+
+.range-input::-moz-range-thumb {
+  width: 2.375rem;
+  height: 2.375rem;
+  border-radius: 50%;
+  background: var(--color-primary-500);
+  cursor: grab;
+}
+
+.range-input::-webkit-slider-runnable-track {
+  height: 0.25rem;
+  background-color: var(--color-light-gray-500);
+  border-radius: 0.25rem;
+}
+
+.range-input::-moz-range-track {
+  height: 0.25rem;
+  background-color: var(--color-light-gray-500);
+  border-radius: 0.25rem;
+}
+
+.range-input:active::-webkit-slider-thumb {
+  cursor: grabbing;
+}
+.range-input:active::-moz-range-thumb {
+  cursor: grabbing;
+}

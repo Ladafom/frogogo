@@ -20,4 +20,9 @@ module ApplicationHelper
 
     "#{count} #{form}"
   end
+
+  def ceil_to(value, precision)
+    coef = 10 ** precision
+    (value * coef).ceil / coef.to_f
+  end
 end

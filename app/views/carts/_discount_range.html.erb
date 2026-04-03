@@ -1,0 +1,34 @@
+<% total_price = cart.get_total_price %>
+<% max_discount_coef = [ceil_to(Cart::MAX_DISCOUNT_IN_RUB.to_f / total_price, 2), Cart::MAX_DISCOUNT_COEF].min %>
+<div 
+  class='flex flex-col gap-4' 
+  data-controller='range' 
+  data-range-total-value="<%= total_price %>"
+  data-range-max-discount-value="<%= Cart::MAX_DISCOUNT_IN_RUB %>"
+>
+  <div class='flex justify-between items-center'>
+    <p class='caption-1'>
+      Передвигая слайдер, укажите сумму скидки
+    </p>
+    <p class='title-4 text-primary-500!' data-range-target='rangeValue'>
+      <%= money_format cart.get_discount_in_rub %> ₽
+    </p>
+  </div>
+  <%= form_with model: cart, 
+    url: cart_path, 
+    html: { data: { range_target: 'rangeForm' } },
+    class: 'range',
+    method: :patch do |f| 
+  %>
+    <%= f.range_field :discount, 
+      class:'range-input',
+      min: Cart::MIN_DISCOUNT_COEF, 
+      max: max_discount_coef, 
+      step: 0.01,
+      data: {
+        range_target: "range",
+        action: 'input->range#changeValue change->range#submit',
+      }
+    %>
+  <% end %>
+</div>

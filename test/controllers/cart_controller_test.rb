@@ -25,4 +25,27 @@ class CartControllerTest < ActionDispatch::IntegrationTest
     assert_empty @cart.cart_products
     assert_includes @response.body, "id=\'empty_cart_state\'"
   end
+
+  test "should update cart" do
+    patch cart_path(@cart, format: :turbo_stream), params: {
+      cart: { discount: 0.25 }
+    }
+
+    assert_response :success
+    @cart.reload
+    assert_equal 0.25, @cart.discount
+    assert_select "turbo-stream[action='replace'][target='cart_summary']"
+  end
+
+  test "should not update cart" do
+    old_discount = @cart.discount
+    patch cart_path(@cart, format: :turbo_stream), params: {
+      cart: { discount: 1.1 }
+    }
+
+    assert_response :unprocessable_entity
+    @cart.reload
+    assert_equal old_discount, @cart.discount
+    assert_select "turbo-stream[action='replace'][target='cart_summary']"
+  end
 end

@@ -11,7 +11,7 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
-  resource :cart, only: [ :show ] do
+  resource :cart, only: [ :show, :update ] do
     delete :empty
     resources :cart_products, only: [ :destroy ] do
       member do
