@@ -18,21 +18,21 @@ class Cart < ApplicationRecord
   end
 
   def total_price
-    cart_products.includes(:product).sum do |cart_product|
+    cart_products.sum do |cart_product|
       cart_product.quantity * cart_product.product.price
     end
   end
 
-  def get_discount_in_rub
+  def get_discount_in_rub(cached_total_price: nil)
     discount_value = discount || 0
-    total = total_price
+    total = cached_total_price || total_price
     discount_in_rub = total * discount_value
     [ discount_in_rub.to_i, MAX_DISCOUNT_IN_RUB ].min
   end
 
-  def total_price_with_discount
-    discount_value = get_discount_in_rub
-    total = total_price
+  def total_price_with_discount(cached_total_price: nil)
+    discount_value = get_discount_in_rub(cached_total_price: cached_total_price)
+    total = cached_total_price || total_price
     total_with_discount = total - discount_value
     total_with_discount
   end

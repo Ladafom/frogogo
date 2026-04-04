@@ -28,12 +28,11 @@ class CartProductsController < ApplicationController
   private
 
   def set_cart
-    # из ТЗ считаем, что корзина может быть только одна
-    @cart = Cart.first
+    @cart = Cart.includes(products: { image_attachment: :blob }).first
   end
 
   def set_cart_product
     set_cart
-    @cart_product = @cart.cart_products.find(params[:id])
+    @cart_product = CartProduct.find(params[:id])
   end
 end
